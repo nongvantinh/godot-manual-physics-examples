@@ -52,6 +52,17 @@ source tools/godot_env.sh
 
 In every demo: **Esc** returns to the launcher · **F1** help · **R** reset · **Tab** hides the panels · right-drag orbits the camera, wheel zooms. Each demo lists its own keys in its help panel and README.
 
+## Record demo videos
+
+With FFmpeg installed and a graphical session available, record the examples as individual MP4 files:
+
+```bash
+tools/record_demos.sh all
+tools/record_demos.sh trajectory_prediction
+```
+
+The recordings use the actual demo scenes, scripted inputs and short captions. Each file is encoded as H.264 at 1600 × 900, 30 FPS, with a size limit of 10 MB. Videos and logs are saved in `build/videos/`, which is excluded from Git. See [recording guide](docs/recording.md) for options and notes on timing.
+
 ## Automated validation
 
 ```bash
@@ -75,7 +86,7 @@ shared/networking LossyChannel (seeded latency / jitter / loss / reorder)
 shared/visualization, shared/ui   WorldView, Trail, LineGraph, DemoShell, theme
 tests/            engine contract tests, launcher/integration tests, runner
 benchmarks/       benchmark harness
-tools/            run_tests.sh, run_benchmarks.sh, visual_tour.sh, capture.sh
+tools/            run_tests.sh, run_benchmarks.sh, visual_tour.sh, capture.sh, record_demos.sh
 docs/             engine API audit, limitations, benchmarks, report, authoring guide
 ```
 
