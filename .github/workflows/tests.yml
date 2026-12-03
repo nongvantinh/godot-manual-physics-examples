@@ -1,0 +1,25 @@
+# Runs the headless test suite and quick benchmarks with the custom engine.
+# The custom build is not available on GitHub-hosted runners, so this targets a
+# self-hosted Linux runner. Set the repository variable GODOT_BIN to the path of
+# the custom binary on that runner. Manual trigger only.
+name: tests
+
+on:
+  workflow_dispatch:
+
+jobs:
+  headless:
+    runs-on: [self-hosted, linux]
+    env:
+      GODOT_BIN: ${{ vars.GODOT_BIN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test suite
+        run: tools/run_tests.sh --json=build/test-results.json
+      - name: Quick benchmarks
+        run: tools/run_benchmarks.sh --quick --out=build/benchmarks.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: build/*.json

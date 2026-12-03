@@ -1,0 +1,358 @@
+{
+  "lifecycle": {
+    "create_50_body_world_incl_commit": {
+      "max_us": 880.0,
+      "mean_us": 595.07,
+      "n": 100,
+      "p50_us": 581.0,
+      "p95_us": 710.0
+    },
+    "empty_space_create_free": {
+      "max_us": 136.0,
+      "mean_us": 55.69,
+      "n": 100,
+      "p50_us": 52.0,
+      "p95_us": 72.0
+    },
+    "free_50_body_world": {
+      "max_us": 96.0,
+      "mean_us": 63.67,
+      "n": 100,
+      "p50_us": 61.0,
+      "p95_us": 80.0
+    },
+    "live_after": {
+      "areas": 0,
+      "bodies": 0,
+      "joints": 0,
+      "shapes": 0,
+      "spaces": 0,
+      "spaces_created_total": 249,
+      "spaces_freed_total": 249
+    }
+  },
+  "meta": {
+    "backend": "Jolt Physics",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "debug_build": true,
+    "dt": 0.0166666666666667,
+    "duration_s": 3.848,
+    "engine": {
+      "build": "",
+      "hash": "ea3227b444d5fa3d94c5058d51b6ae827bc72e66",
+      "hex": 264192,
+      "major": 4,
+      "minor": 8,
+      "patch": 0,
+      "status": "dev",
+      "string": "4.8-dev ()",
+      "timestamp": 0
+    },
+    "jolt_position_steps": 2,
+    "jolt_velocity_steps": 10,
+    "loadavg_after": "4.69 5.09 8.67 4/5533 616752",
+    "loadavg_before": "4.84 5.12 8.70 7/5539 616583",
+    "os": "Linux",
+    "physics_thread": "main",
+    "precision": "single",
+    "quick": false,
+    "threads": 16,
+    "timestamp": "2026-12-03T15:11:36"
+  },
+  "restore_plus_resimulate_30_bodies": [
+    {
+      "max_us": 404.0,
+      "mean_us": 285.0,
+      "n": 30,
+      "p50_us": 277.0,
+      "p95_us": 386.0,
+      "resim_ticks": 1,
+      "us_per_tick": 285.0
+    },
+    {
+      "max_us": 1396.0,
+      "mean_us": 1317.3,
+      "n": 30,
+      "p50_us": 1324.0,
+      "p95_us": 1376.0,
+      "resim_ticks": 5,
+      "us_per_tick": 263.5
+    },
+    {
+      "max_us": 4466.0,
+      "mean_us": 3026.87,
+      "n": 30,
+      "p50_us": 3109.0,
+      "p95_us": 3504.0,
+      "resim_ticks": 10,
+      "us_per_tick": 302.7
+    },
+    {
+      "max_us": 11325.0,
+      "mean_us": 9834.8,
+      "n": 30,
+      "p50_us": 9945.0,
+      "p95_us": 11264.0,
+      "resim_ticks": 30,
+      "us_per_tick": 327.8
+    },
+    {
+      "max_us": 22872.0,
+      "mean_us": 19771.83,
+      "n": 30,
+      "p50_us": 19629.0,
+      "p95_us": 22849.0,
+      "resim_ticks": 60,
+      "us_per_tick": 329.5
+    }
+  ],
+  "safe_vs_batch": {
+    "aggregate_space_steps_per_s_batch": 3171.0,
+    "bodies_per_space": 20,
+    "per_space_step_batch_us": 315.4,
+    "per_space_step_safe_us": 315.0,
+    "space_step_batch_total_ms": 605.48,
+    "space_step_safe_total_ms": 604.796,
+    "spaces": 16,
+    "ticks": 120
+  },
+  "snapshot_vs_bodies": [
+    {
+      "blob_bytes": 2419,
+      "bodies": 10,
+      "bytes_per_body": 219.9,
+      "exact_transfer_save_plus_restore": {
+        "max_us": 39.0,
+        "mean_us": 11.75,
+        "n": 100,
+        "p50_us": 10.0,
+        "p95_us": 16.0
+      },
+      "restore": {
+        "max_us": 9.0,
+        "mean_us": 3.45,
+        "n": 100,
+        "p50_us": 3.0,
+        "p95_us": 5.0
+      },
+      "save": {
+        "max_us": 28.0,
+        "mean_us": 8.23,
+        "n": 100,
+        "p50_us": 7.0,
+        "p95_us": 12.0
+      },
+      "space_clone_state": {
+        "max_us": 15.0,
+        "mean_us": 7.28,
+        "n": 100,
+        "p50_us": 7.0,
+        "p95_us": 9.0
+      }
+    },
+    {
+      "blob_bytes": 10439,
+      "bodies": 50,
+      "bytes_per_body": 204.7,
+      "exact_transfer_save_plus_restore": {
+        "max_us": 55.0,
+        "mean_us": 36.23,
+        "n": 100,
+        "p50_us": 36.0,
+        "p95_us": 41.0
+      },
+      "restore": {
+        "max_us": 23.0,
+        "mean_us": 11.82,
+        "n": 100,
+        "p50_us": 11.0,
+        "p95_us": 15.0
+      },
+      "save": {
+        "max_us": 65.0,
+        "mean_us": 25.02,
+        "n": 100,
+        "p50_us": 24.0,
+        "p95_us": 27.0
+      },
+      "space_clone_state": {
+        "max_us": 54.0,
+        "mean_us": 36.86,
+        "n": 100,
+        "p50_us": 37.0,
+        "p95_us": 40.0
+      }
+    },
+    {
+      "blob_bytes": 21319,
+      "bodies": 100,
+      "bytes_per_body": 211.1,
+      "exact_transfer_save_plus_restore": {
+        "max_us": 64.0,
+        "mean_us": 37.08,
+        "n": 100,
+        "p50_us": 34.0,
+        "p95_us": 53.0
+      },
+      "restore": {
+        "max_us": 25.0,
+        "mean_us": 13.21,
+        "n": 100,
+        "p50_us": 12.0,
+        "p95_us": 19.0
+      },
+      "save": {
+        "max_us": 53.0,
+        "mean_us": 24.72,
+        "n": 100,
+        "p50_us": 22.0,
+        "p95_us": 38.0
+      },
+      "space_clone_state": {
+        "max_us": 77.0,
+        "mean_us": 53.83,
+        "n": 100,
+        "p50_us": 52.0,
+        "p95_us": 63.0
+      }
+    },
+    {
+      "blob_bytes": 50919,
+      "bodies": 250,
+      "bytes_per_body": 202.9,
+      "exact_transfer_save_plus_restore": {
+        "max_us": 125.0,
+        "mean_us": 70.79,
+        "n": 100,
+        "p50_us": 68.0,
+        "p95_us": 91.0
+      },
+      "restore": {
+        "max_us": 47.0,
+        "mean_us": 28.29,
+        "n": 100,
+        "p50_us": 25.0,
+        "p95_us": 46.0
+      },
+      "save": {
+        "max_us": 112.0,
+        "mean_us": 45.48,
+        "n": 100,
+        "p50_us": 40.0,
+        "p95_us": 67.0
+      },
+      "space_clone_state": {
+        "max_us": 164.0,
+        "mean_us": 121.91,
+        "n": 100,
+        "p50_us": 119.0,
+        "p95_us": 150.0
+      }
+    },
+    {
+      "blob_bytes": 101139,
+      "bodies": 500,
+      "bytes_per_body": 201.9,
+      "exact_transfer_save_plus_restore": {
+        "max_us": 233.0,
+        "mean_us": 155.88,
+        "n": 100,
+        "p50_us": 150.0,
+        "p95_us": 203.0
+      },
+      "restore": {
+        "max_us": 110.0,
+        "mean_us": 64.42,
+        "n": 100,
+        "p50_us": 61.0,
+        "p95_us": 88.0
+      },
+      "save": {
+        "max_us": 215.0,
+        "mean_us": 98.36,
+        "n": 100,
+        "p50_us": 93.0,
+        "p95_us": 133.0
+      },
+      "space_clone_state": {
+        "max_us": 370.0,
+        "mean_us": 295.44,
+        "n": 100,
+        "p50_us": 291.0,
+        "p95_us": 333.0
+      }
+    }
+  ],
+  "step_cost_vs_bodies": [
+    {
+      "bodies": 0,
+      "max_us": 26.0,
+      "mean_us": 3.66,
+      "n": 300,
+      "p50_us": 4.0,
+      "p95_us": 5.0,
+      "realtime_factor": 4553.7,
+      "steps_per_s": 273224.0
+    },
+    {
+      "bodies": 1,
+      "max_us": 711.0,
+      "mean_us": 237.76,
+      "n": 300,
+      "p50_us": 235.0,
+      "p95_us": 276.0,
+      "realtime_factor": 70.1,
+      "steps_per_s": 4206.0
+    },
+    {
+      "bodies": 10,
+      "max_us": 418.0,
+      "mean_us": 302.53,
+      "n": 300,
+      "p50_us": 299.0,
+      "p95_us": 380.0,
+      "realtime_factor": 55.1,
+      "steps_per_s": 3305.0
+    },
+    {
+      "bodies": 50,
+      "max_us": 563.0,
+      "mean_us": 351.86,
+      "n": 300,
+      "p50_us": 348.0,
+      "p95_us": 421.0,
+      "realtime_factor": 47.4,
+      "steps_per_s": 2842.0
+    },
+    {
+      "bodies": 100,
+      "max_us": 890.0,
+      "mean_us": 385.11,
+      "n": 300,
+      "p50_us": 375.0,
+      "p95_us": 466.0,
+      "realtime_factor": 43.3,
+      "steps_per_s": 2597.0
+    },
+    {
+      "bodies": 250,
+      "max_us": 1666.0,
+      "mean_us": 574.01,
+      "n": 300,
+      "p50_us": 535.0,
+      "p95_us": 843.0,
+      "realtime_factor": 29.0,
+      "steps_per_s": 1742.0
+    },
+    {
+      "bodies": 500,
+      "max_us": 2520.0,
+      "mean_us": 850.03,
+      "n": 300,
+      "p50_us": 801.0,
+      "p95_us": 1374.0,
+      "realtime_factor": 19.6,
+      "steps_per_s": 1176.0
+    }
+  ]
+}
