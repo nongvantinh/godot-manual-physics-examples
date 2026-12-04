@@ -20,7 +20,7 @@ Use `--seconds=2` to make a short capture test instead of the normal scripted se
 
 ## Output
 
-Each recording is a separate H.264 MP4 at 1600 × 900 and 30 FPS, with no audio and a size limit of 10,000,000 bytes. Output defaults to `build/videos/`. Temporary AVI files are removed after encoding. The logs remain beside the videos.
+Each recording is a separate H.264 MP4 at 1600 × 900 and 24 FPS, with no audio and a size limit of 10,000,000 bytes. Output defaults to `build/videos/`. Temporary AVI files are removed after encoding. The logs remain beside the videos.
 
 Godot Movie Maker mode uses a fixed capture frame rate. Simulation steps and diagnostics are real, but playback duration is not a measurement of wall-clock simulation throughput. Some sequences advance several ticks between rendered frames to show the relevant result. Use the benchmark harness for performance comparisons.
 

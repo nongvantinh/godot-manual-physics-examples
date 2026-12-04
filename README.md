@@ -61,7 +61,7 @@ tools/record_demos.sh all
 tools/record_demos.sh trajectory_prediction
 ```
 
-The recordings use the actual demo scenes, scripted inputs and short captions. Each file is encoded as H.264 at 1600 × 900, 30 FPS, with a size limit of 10 MB. Videos and logs are saved in `build/videos/`, which is excluded from Git. See [recording guide](docs/recording.md) for options and notes on timing.
+The recordings use the actual demo scenes, scripted inputs and short captions. Each file is encoded as H.264 at 1600 × 900, 24 FPS, with a size limit of 10 MB. Videos and logs are saved in `build/videos/`, which is excluded from Git. See [recording guide](docs/recording.md) for options and notes on timing.
 
 ## Automated validation
 
