@@ -2,6 +2,8 @@
 
 This project contains eight interactive examples of manual physics stepping in a custom Godot 4.8 build. The examples show how to save and restore physics state, run independent simulations, and replay gameplay under the tested conditions.
 
+For the engineering funding target, cost breakdown and contribution status, see [Project funding](FUNDING.md).
+
 ![Launcher](docs/screenshots/launcher.png)
 
 | # | Demo | Capability demonstrated |
