@@ -486,16 +486,11 @@ func _refresh_table() -> void:
 	var base: Dictionary = metrics_by_cfg[1]
 	var you: Dictionary = metrics_by_cfg[3]
 	var crow: Array = [_cell("Yours vs B", Palette.TEXT_DIM, COL_W[0])]
-	if base.has("t_0_100") and you.has("t_0_100"):
-		crow.append(_delta(you["t_0_100"], base["t_0_100"], true, COL_W[1]))
-		crow.append(_delta(you["brake_dist"], base["brake_dist"], true, COL_W[2]))
-		crow.append(_delta(you["top_kmh"], base["top_kmh"], false, COL_W[3]))
-		crow.append(_delta(you["lat_g"], base["lat_g"], false, COL_W[4]))
-		crow.append(_delta(you["slalom_t"], base["slalom_t"], true, COL_W[5]))
-		crow.append(_delta(you["yaw_overshoot_pct"], base["yaw_overshoot_pct"], true, COL_W[6], true))
-		crow.append(_delta(you["bump_peak_g"], base["bump_peak_g"], true, COL_W[7]))
-	else:
-		for i in 7:
+	for i in 7:
+		var key: String = ["t_0_100", "brake_dist", "top_kmh", "lat_g", "slalom_t", "yaw_overshoot_pct", "bump_peak_g"][i]
+		if base.has(key) and you.has(key):
+			crow.append(_delta(you[key], base[key], i != 2 and i != 3, COL_W[i + 1], i == 5))
+		else:
 			crow.append(_cell("-", Palette.TEXT_DIM, COL_W[i + 1]))
 	rows.append(crow)
 	hud.set_table(8, rows)

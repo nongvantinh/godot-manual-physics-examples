@@ -1,19 +1,84 @@
 # Godot Manual Physics Showcase
 
-This project contains eight interactive examples of manual physics stepping in a custom Godot 4.8 build. The examples show how to save and restore physics state, run independent simulations, and replay gameplay under the tested conditions.
+This project demonstrates a custom Godot 4.8 physics implementation that gives the application control over when and how individual physics worlds advance. It provides manual per-space stepping, physics snapshots and restoration, independent simulation spaces, and batched stepping.
 
-![Launcher](docs/screenshots/launcher.png)
+These capabilities are useful for multiplayer client prediction, rollback networking, replay, trajectory prediction, controller tuning, automated benchmarks and other applications that need to simulate a world without advancing the live gameplay world.
 
-| # | Demo | Capability demonstrated |
-|---|---|---|
-| 01 | [Multiplayer Prediction & Reconciliation](demos/multiplayer_prediction/README.md) | Client prediction with server reconciliation when players push shared rigid bodies under latency, jitter, loss and reordering |
-| 02 | [Fighting Game Rollback](demos/fighting_game_rollback/README.md) | GGPO-style rollback of hits, damage and knockback without duplicated effects |
-| 03 | [Future Trajectory Prediction](demos/trajectory_prediction/README.md) | The real future path of a projectile, including bounces, moving obstacles and pushed bodies, simulated ahead in an independent world |
-| 04 | [Spacecraft PID Laboratory](demos/spacecraft_pid/README.md) | Auto-tuning a thruster PID controller in accelerated, isolated simulations while the live ship keeps flying |
-| 05 | [Vehicle Benchmark Laboratory](demos/vehicle_benchmark/README.md) | Off-screen benchmarks of customised vehicles (0–100, braking, slalom, cornering, suspension) |
-| 06 | [Time Manipulation & Branching](demos/time_manipulation/README.md) | Pause, rewind, scrub, replay and branch a physics timeline with snapshots and re-executed inputs |
-| 07 | [Determinism & Correctness Laboratory](demos/determinism/README.md) | State comparison across 13 scenarios × 7 comparisons, with first-divergence detection |
-| 08 | [Independent Worlds & Batch Simulation](demos/batch_simulation/README.md) | Many worlds at independent rates, speculative forks, automated shot selection in independent worlds, measured scaling |
+The showcase is a single Godot project with eight independently runnable demos. Each demo exposes its configuration, simulation state, measurements and validation results. The custom engine build is required; these APIs are not available in stock Godot.
+
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/nongvantinh)
+
+**[Sponsor this work](https://github.com/sponsors/nongvantinh)** · [Funding breakdown and terms](FUNDING.md) · [Download the demo project](https://github.com/nongvantinh/godot-manual-physics-examples/archive/refs/heads/development.zip) · [All demo recordings](https://github.com/nongvantinh/godot-manual-physics-examples/releases/tag/demo-recordings)
+
+The funding target is $5,940. At $4,320 in net contributions, I will submit the existing implementation as an upstream pull request. At the full target, I will carry out the final cleanup and implementation-related fixes.
+
+## Interactive demonstrations
+
+The animated previews below are short excerpts from the actual recorded demos. Click a preview or full recording link to access the captioned 1600 × 900 MP4 (24 FPS). Each demo can also be run directly from the project launcher.
+
+### 01. Multiplayer Prediction & Reconciliation
+
+Predict local movement, shared rigid-body interactions and projectiles while authoritative snapshots arrive over a simulated network. The recording changes latency from 20 to 180 and 300 ms, adds packet loss and shows reconciliation and prediction errors.
+
+[![Multiplayer Prediction & Reconciliation animated preview](docs/previews/multiplayer_prediction.gif)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/multiplayer_prediction.mp4)
+
+[Full recording (45 seconds, MP4)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/multiplayer_prediction.mp4) · [Demo documentation](demos/multiplayer_prediction/README.md)
+
+### 02. Fighting Game Rollback
+
+Replay late remote inputs to correct speculative hits. A predicted hit becomes a miss and a predicted miss becomes a confirmed hit, with an event ledger and rollback timeline.
+
+[![Fighting Game Rollback animated preview](docs/previews/fighting_game_rollback.gif)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/fighting_game_rollback.mp4)
+
+[Full recording (41 seconds, MP4)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/fighting_game_rollback.mp4) · [Demo documentation](demos/fighting_game_rollback/README.md)
+
+### 03. Future Trajectory Prediction
+
+Advance a separate physics world to predict collisions before firing. The actual projectile matches the prediction, then a deliberate change after launch causes measurable divergence.
+
+[![Future Trajectory Prediction animated preview](docs/previews/trajectory_prediction.gif)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/trajectory_prediction.mp4)
+
+[Full recording (41 seconds, MP4)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/trajectory_prediction.mp4) · [Demo documentation](demos/trajectory_prediction/README.md)
+
+### 04. Spacecraft PID Laboratory
+
+Evaluate PID controller gains in independent worlds after changing the spacecraft mass distribution. Compare candidate objective scores and apply selected gains to the live ship.
+
+[![Spacecraft PID Laboratory animated preview](docs/previews/spacecraft_pid.gif)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/spacecraft_pid.mp4)
+
+[Full recording (43 seconds, MP4)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/spacecraft_pid.mp4) · [Demo documentation](demos/spacecraft_pid/README.md)
+
+### 05. Vehicle Benchmark Laboratory
+
+Run 28 off-screen tests across four vehicle configurations, compare acceleration, braking, handling and suspension metrics, and drive alongside a separately simulated benchmark ghost.
+
+[![Vehicle Benchmark Laboratory animated preview](docs/previews/vehicle_benchmark.gif)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/vehicle_benchmark.mp4)
+
+[Full recording (44 seconds, MP4)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/vehicle_benchmark.mp4) · [Demo documentation](demos/vehicle_benchmark/README.md)
+
+### 06. Time Manipulation & Branching
+
+Restore snapshots and replay recorded inputs to rewind gameplay, create an alternative timeline, switch between branches and verify the restored game state.
+
+[![Time Manipulation & Branching animated preview](docs/previews/time_manipulation.gif)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/time_manipulation.mp4)
+
+[Full recording (45 seconds, MP4)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/time_manipulation.mp4) · [Demo documentation](demos/time_manipulation/README.md)
+
+### 07. Determinism & Correctness Laboratory
+
+Compare reference and subject worlds for single versus batched stepping, snapshot replay and exact cross-space transfer. The recording also shows divergence after partial native cloning.
+
+[![Determinism & Correctness Laboratory animated preview](docs/previews/determinism.gif)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/determinism.mp4)
+
+[Full recording (43 seconds, MP4)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/determinism.mp4) · [Demo documentation](demos/determinism/README.md)
+
+### 08. Independent Worlds & Batch Simulation
+
+Advance worlds at independent rates, pause or reset one world, fork alternative futures, and evaluate candidate cannon shots before executing the selected action. Stepping is sequential on the main thread.
+
+[![Independent Worlds & Batch Simulation animated preview](docs/previews/batch_simulation.gif)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/batch_simulation.mp4)
+
+[Full recording (43 seconds, MP4)](https://github.com/nongvantinh/godot-manual-physics-examples/releases/download/demo-recordings/batch_simulation.mp4) · [Demo documentation](demos/batch_simulation/README.md)
 
 ## What the engine build provides
 
@@ -28,7 +93,7 @@ PhysicsServer3D.space_restore_state(space, blob)             # restore a compati
 PhysicsServer3D.space_step_batch(spaces, 1.0 / 60.0)         # many independent worlds under one handshake
 ```
 
-Verified on the shipped binary (see [docs/engine_api.md](docs/engine_api.md) and `tests/engine/`):
+Verified on the tested custom binary (see [docs/engine_api.md](docs/engine_api.md) and `tests/engine/`):
 
 - **Exact replay**: save → step → restore → identical steps gives bit-identical state.
 - **Exact speculative worlds**: a snapshot restored into a second world built by the same recipe evolves bit-identically, which is the basis of prediction, rollback and "what-if" simulation in every demo. The authoritative world is never touched.
@@ -38,10 +103,19 @@ Verified on the shipped binary (see [docs/engine_api.md](docs/engine_api.md) and
 
 ## Requirements
 
-- The custom engine binary supplied with this showcase: `Godot_v4.8.dev_mono_linux.x86_64`, version `4.8.dev.mono..ea3227b44`. **Stock Godot does not have these APIs.** The launcher shows "Custom manual-physics API: MISSING" if you open the project with another build.
+- The custom engine binary used to validate this showcase: `Godot_v4.8.dev_mono_linux.x86_64`, version `4.8.dev.mono..ea3227b44`. **Stock Godot does not have these APIs.** The launcher shows "Custom manual-physics API: MISSING" if you open the project with another build.
 - Linux x86_64 (the platform the evidence was produced on), Jolt Physics (preconfigured in `project.godot`).
 
-## Running
+## Download and run
+
+Download the [demo project](https://github.com/nongvantinh/godot-manual-physics-examples/archive/refs/heads/development.zip) and a custom engine build:
+
+- [Linux x86_64 (Mono)](https://github.com/nongvantinh/godot-build-scripts/releases/download/4.8.dev/Godot_v4.8.dev_mono_linux_x86_64.zip)
+- [Windows x86_64 (Mono)](https://github.com/nongvantinh/godot-build-scripts/releases/download/4.8.dev/Godot_v4.8.dev_mono_winx86_64.zip)
+
+Extract both archives, then open the project's `project.godot` with the custom editor. The published validation results are for Linux x86_64 with Jolt; the Windows download is not a claim of equivalent test coverage.
+
+For command-line use on Linux:
 
 ```bash
 cp tools/local.env.example tools/local.env
@@ -51,43 +125,3 @@ source tools/godot_env.sh
 ```
 
 In every demo: **Esc** returns to the launcher · **F1** help · **R** reset · **Tab** hides the panels · right-drag orbits the camera, wheel zooms. Each demo lists its own keys in its help panel and README.
-
-## Record demo videos
-
-With FFmpeg installed and a graphical session available, record the examples as individual MP4 files:
-
-```bash
-tools/record_demos.sh all
-tools/record_demos.sh trajectory_prediction
-```
-
-The recordings use the actual demo scenes, scripted inputs and short captions. Each file is encoded as H.264 at 1600 × 900, 24 FPS, with a size limit of 10 MB. Videos and logs are saved in `build/videos/`, which is excluded from Git. See [recording guide](docs/recording.md) for options and notes on timing.
-
-## Automated validation
-
-```bash
-tools/run_tests.sh                               # all tests; non-zero exit code on failure
-tools/run_tests.sh --filter=determinism          # one area
-tools/run_tests.sh --json=build/test-results.json
-tools/run_benchmarks.sh                          # engine-level benchmarks → build/benchmarks.json
-tools/visual_tour.sh                             # graphical run: launcher → every demo → launcher, twice, with screenshots
-```
-
-Latest full run: **138 passed, 0 failed, 7 documented known engine issues** (2026-12-03). The suite covers the engine contract, every demo's correctness claims (exact reference comparisons, isolation of authoritative worlds, no duplicated events, object lifecycle under rollback), scene start-up and cleanup, launcher navigation and repeated transitions, and resource-leak checks after every test. Results: [docs/implementation_report.md](docs/implementation_report.md). Benchmarks: [docs/benchmarks.md](docs/benchmarks.md).
-
-## Repository layout
-
-```
-launcher/         showcase launcher and demo catalog
-demos/<id>/       one directory per demo: main.tscn (F6), simulation core, README, tests/
-shared/physics/   SimWorld (one MANUAL space, explicit API usage), Scenarios
-shared/diagnostics StateCompare (exact / tolerance / mismatch / unobservable), RollingStat
-shared/networking LossyChannel (seeded latency / jitter / loss / reorder)
-shared/visualization, shared/ui   WorldView, Trail, LineGraph, DemoShell, theme
-tests/            engine contract tests, launcher/integration tests, runner
-benchmarks/       benchmark harness
-tools/            run_tests.sh, run_benchmarks.sh, visual_tour.sh, capture.sh, record_demos.sh
-docs/             engine API audit, limitations, benchmarks, report, authoring guide
-```
-
-New to the code? Start with [docs/demo_authoring_guide.md](docs/demo_authoring_guide.md) and `tests/visual/shell_preview.gd` (the smallest complete demo), then `shared/physics/sim_world.gd`.

@@ -27,3 +27,7 @@ Godot Movie Maker mode uses a fixed capture frame rate. Simulation steps and dia
 To share a video in a GitHub issue or pull request, drag the MP4 into the comment editor and check the preview before submitting. The tool does not upload or publish anything.
 
 Generated videos are not committed to the repository.
+
+## Published recordings
+
+The [demo recordings release](https://github.com/nongvantinh/godot-manual-physics-examples/releases/tag/demo-recordings) contains all eight full captioned MP4s. The root README links to them through short animated excerpts stored in `docs/previews/`. All eight MP4s were decoded successfully with FFmpeg and reviewed using sampled frames across the recordings. The four recordings made using the Wayland fallback emitted two ObjectDB instance leak warnings on exit; the recorded physics lifecycle counters were balanced in all eight demos.
